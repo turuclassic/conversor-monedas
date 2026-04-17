@@ -5,4 +5,4 @@ User-agent: *
 Allow: /
 
 # Referencia al sitemap
-Sitemap: https://turuclassic.github.io/conversor-de-monedas/sitemap.xml
+Sitemap: https://turuclassic.github.io/conversor-monedas/sitemap.xml
