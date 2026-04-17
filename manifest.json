@@ -1,0 +1,25 @@
+{
+  "name": "Precision Ledger — Conversor de Monedas",
+  "short_name": "Conversor",
+  "description": "Convierte cualquier moneda al instante con tasas de cambio en tiempo real. Más de 30 divisas disponibles.",
+  "start_url": "/conversor-de-monedas/",
+  "scope": "/conversor-de-monedas/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f2fb",
+  "theme_color": "#3f51b5",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["finance", "utilities"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233f51b5'/><text x='50' y='68' font-size='55' text-anchor='middle'>💱</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

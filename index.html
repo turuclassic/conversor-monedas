@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO Principal ───────────────────────── -->
+  <title>Conversor de Monedas en Tiempo Real | Precision Ledger</title>
+  <meta name="description" content="Convierte cualquier moneda al instante con tasas de cambio actualizadas en tiempo real. Conversor de divisas gratis: USD, EUR, GBP, JPY, ARS, MXN y más de 30 monedas." />
+  <meta name="keywords" content="conversor de monedas, divisas, tipo de cambio, convertir moneda, euro dolar, cambio de moneda online" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://turuclassic.github.io/conversor-de-monedas/" />
+
+  <!-- ── Open Graph (Facebook, WhatsApp, LinkedIn) ───── -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://turuclassic.github.io/conversor-de-monedas/" />
+  <meta property="og:title" content="Conversor de Monedas en Tiempo Real | Precision Ledger" />
+  <meta property="og:description" content="Convierte cualquier moneda al instante con tasas actualizadas. Más de 30 divisas: USD, EUR, GBP, JPY, ARS, MXN y mucho más." />
+  <meta property="og:image" content="https://turuclassic.github.io/conversor-de-monedas/assets/img/og-image.png" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Precision Ledger" />
+
+  <!-- ── Twitter Cards ───────────────────────── -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Conversor de Monedas en Tiempo Real | Precision Ledger" />
+  <meta name="twitter:description" content="Convierte cualquier moneda al instante con tasas actualizadas. Más de 30 divisas disponibles." />
+  <meta name="twitter:image" content="https://turuclassic.github.io/conversor-de-monedas/assets/img/og-image.png" />
+
+  <!-- ── PWA / Mobile ────────────────────────── -->
+  <meta name="theme-color" content="#3f51b5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Precision Ledger" />
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- ── Favicon ─────────────────────────────── -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>" />
+
+  <!-- ── Preconnect (performance) ────────────── -->
+  <link rel="preconnect" href="https://flagcdn.com" />
+  <link rel="preconnect" href="https://cdn.moneyconvert.net" />
+
+  <!-- ── Datos Estructurados JSON-LD ─────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Precision Ledger — Conversor de Monedas",
+    "url": "https://turuclassic.github.io/conversor-de-monedas/",
+    "description": "Conversor de monedas online gratuito con tasas de cambio en tiempo real. Convierte entre más de 30 divisas al instante.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "Precision Ledger",
+      "url": "https://turuclassic.github.io/conversor-de-monedas/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Con qué frecuencia se actualizan las tasas de cambio?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Las tasas se actualizan en cada consulta mediante la API de moneyconvert.net. En caso de fallo de conexión, se usan las últimas tasas guardadas localmente."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Qué monedas puedo convertir?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Puedes convertir entre más de 30 monedas principales incluyendo USD (dólar), EUR (euro), GBP (libra), JPY (yen), ARS (peso argentino), MXN (peso mexicano), BRL (real), entre otras."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Es gratuito el conversor de monedas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sí, es completamente gratuito y funciona en todos los dispositivos sin necesidad de registro."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ══ CONTENIDO PRINCIPAL (accesibilidad + SEO) ══ -->
+
+  <!-- Pantalla de carga -->
+  <div id="loader" class="loader" role="status" aria-label="Cargando tasas de cambio">
+    <div class="loader__spinner"></div>
+    <p class="loader__texto">Cargando tasas…</p>
+  </div>
+
+  <!-- Aviso de modo sin conexión -->
+  <div id="aviso-offline" class="aviso-offline aviso-offline--oculto" role="alert">
+    <span class="aviso-offline__icono">⚠️</span>
+    <span>Sin conexión — usando tasas guardadas localmente</span>
+  </div>
+
+  <div class="app">
+
+    <!-- ── CABECERA ───────────────────────────────────────── -->
+    <header class="cabecera" role="banner">
+      <button id="btn-volver" class="cabecera__btn-volver" aria-label="Volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <nav class="cabecera__nav" aria-label="Secciones principales">
+        <button class="cabecera__opcion" data-seccion="conversor">Conversor en vivo</button>
+        <button class="cabecera__opcion cabecera__opcion--activo" data-seccion="conversor">Conversor</button>
+      </nav>
+      <button class="cabecera__btn-perfil" aria-label="Perfil de usuario">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      </button>
+    </header>
+
+    <!-- ── SECCIONES PRINCIPALES ──────────────────────────── -->
+    <main class="contenido" id="contenido-principal">
+
+      <!-- ═══ PESTAÑA: CONVERSOR ═══ -->
+      <section id="seccion-conversor" class="seccion seccion--activa" aria-labelledby="titulo-conversor">
+
+        <!-- Etiqueta de mercado en vivo -->
+        <p class="etiqueta-mercado" aria-label="Mercado en tiempo real">
+          <span class="etiqueta-mercado__punto" aria-hidden="true"></span>
+          MERCADO EN VIVO
+        </p>
+
+        <!-- H1 ÚNICO para la sección de conversor (sección principal y visible) -->
+        <h1 id="titulo-conversor" class="titulo-principal">Conversor de Monedas</h1>
+
+        <!-- Tarjeta azul del conversor -->
+        <article class="tarjeta-conversor" aria-label="Herramienta de conversión de divisas">
+
+          <div class="tarjeta-conversor__bloque-entrada">
+            <p class="tarjeta-conversor__etiqueta">CANTIDAD A CONVERTIR</p>
+            <div class="tarjeta-conversor__fila-entrada">
+              <input
+                id="cantidad"
+                class="tarjeta-conversor__input"
+                type="number"
+                min="0"
+                step="any"
+                value="1250"
+                aria-label="Cantidad a convertir"
+                placeholder="0"
+              />
+              <div class="tarjeta-conversor__moneda-origen" id="badge-origen">
+                <img id="flag-origen" class="tarjeta-conversor__bandera" src="" alt="" aria-hidden="true" />
+                <span id="codigo-origen" class="tarjeta-conversor__codigo">USD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón intercambiar -->
+          <button id="btn-intercambiar" class="btn-intercambiar" aria-label="Intercambiar monedas de origen y destino" type="button">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+
+          <div class="tarjeta-conversor__bloque-resultado">
+            <p class="tarjeta-conversor__etiqueta">RESULTADO ESTIMADO</p>
+            <div class="tarjeta-conversor__fila-resultado">
+              <span id="resultado" class="tarjeta-conversor__resultado" aria-live="polite" aria-atomic="true">—</span>
+              <div class="tarjeta-conversor__moneda-destino" id="badge-destino">
+                <img id="flag-destino" class="tarjeta-conversor__bandera" src="" alt="" aria-hidden="true" />
+                <span id="codigo-destino" class="tarjeta-conversor__codigo">EUR</span>
+              </div>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- Selectores de moneda -->
+        <div class="selectores">
+
+          <div class="selector-grupo">
+            <label class="selector-grupo__etiqueta" for="moneda-origen">MONEDA ORIGEN</label>
+            <div class="selector-grupo__control">
+              <img id="flag-sel-origen" class="selector-grupo__bandera" src="" alt="" aria-hidden="true" />
+              <div class="selector-grupo__texto">
+                <span id="nombre-origen" class="selector-grupo__nombre">Estados Unidos</span>
+                <span id="desc-origen" class="selector-grupo__desc">Dólar estadounidense</span>
+              </div>
+              <select id="moneda-origen" class="selector-grupo__select" aria-label="Seleccionar moneda de origen">
+              </select>
+              <svg class="selector-grupo__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+
+          <div class="selector-grupo">
+            <label class="selector-grupo__etiqueta" for="moneda-destino">MONEDA DESTINO</label>
+            <div class="selector-grupo__control">
+              <img id="flag-sel-destino" class="selector-grupo__bandera" src="" alt="" aria-hidden="true" />
+              <div class="selector-grupo__texto">
+                <span id="nombre-destino" class="selector-grupo__nombre">Eurozona</span>
+                <span id="desc-destino" class="selector-grupo__desc">Euro</span>
+              </div>
+              <select id="moneda-destino" class="selector-grupo__select" aria-label="Seleccionar moneda de destino">
+              </select>
+              <svg class="selector-grupo__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+        </div><!-- /selectores -->
+
+        <!-- Tendencias del mercado -->
+        <section class="tendencias" aria-labelledby="titulo-tendencias">
+          <div class="tendencias__cabecera">
+            <h2 id="titulo-tendencias" class="tendencias__titulo">Tendencias del mercado</h2>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+
+          <ul id="lista-tendencias" class="tendencias__lista" aria-label="Pares de divisas en tendencia">
+          </ul>
+
+          <!-- Mini gráfico simulado -->
+          <div class="rendimiento" aria-hidden="true">
+            <p class="rendimiento__etiqueta">RENDIMIENTO 24H</p>
+            <svg class="rendimiento__grafico" viewBox="0 0 260 60" preserveAspectRatio="none" role="img" aria-label="Gráfico de rendimiento simulado 24 horas">
+              <defs>
+                <linearGradient id="gradGrafico" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#4f6ef7" stop-opacity="0.4"/>
+                  <stop offset="100%" stop-color="#4f6ef7" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path id="path-grafico" class="rendimiento__linea" d="" fill="url(#gradGrafico)" stroke="#4f6ef7" stroke-width="2.5"/>
+            </svg>
+          </div>
+
+          <button id="btn-explorar" class="btn-explorar" type="button">Explorar todos los pares</button>
+
+          <!-- Estado de sincronización -->
+          <div class="estado-sync" aria-live="polite" role="status">
+            <div id="indicador-sync" class="estado-sync__indicador"></div>
+            <span id="texto-sync" class="estado-sync__texto">Sincronizando tasas</span>
+          </div>
+        </section>
+
+      </section><!-- /conversor -->
+
+      <!-- ═══ PESTAÑA: HISTORIAL ═══ -->
+      <section id="seccion-historial" class="seccion seccion--oculta" aria-labelledby="titulo-historial">
+        <h2 id="titulo-historial" class="titulo-principal">Historial</h2>
+        <ul id="lista-historial" class="lista-historial" aria-label="Historial de conversiones">
+        </ul>
+        <p id="historial-vacio" class="lista-vacia">Aún no hay conversiones registradas.</p>
+      </section>
+
+      <!-- ═══ PESTAÑA: FAVORITOS ═══ -->
+      <section id="seccion-favoritos" class="seccion seccion--oculta" aria-labelledby="titulo-favoritos">
+        <h2 id="titulo-favoritos" class="titulo-principal">Favoritos</h2>
+        <ul id="lista-favoritos" class="lista-favoritos" aria-label="Pares de divisas favoritos">
+        </ul>
+        <p id="favoritos-vacio" class="lista-vacia">Aún no tienes pares favoritos.</p>
+      </section>
+
+    </main><!-- /contenido -->
+
+    <!-- ── BARRA DE NAVEGACIÓN INFERIOR ──────────────────── -->
+    <nav class="barra-nav" aria-label="Navegación principal de secciones">
+      <button class="barra-nav__btn barra-nav__btn--activo" data-tab="conversor" aria-label="Ir al conversor de monedas" aria-current="page" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        <span>Conversor</span>
+      </button>
+      <button class="barra-nav__btn" data-tab="historial" aria-label="Ver historial de conversiones" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Historial</span>
+      </button>
+      <button class="barra-nav__btn" data-tab="favoritos" aria-label="Ver pares de divisas favoritos" type="button">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Favoritos</span>
+      </button>
+    </nav>
+
+    <!-- ── FOOTER SEO (visible solo para motores de búsqueda en mobile) ── -->
+    <footer class="footer-seo" aria-label="Información sobre la aplicación">
+      <p>
+        <strong>Precision Ledger</strong> es un conversor de monedas gratuito que te permite convertir
+        entre más de 30 divisas en tiempo real. Consulta el tipo de cambio entre el
+        <strong>dólar y el euro</strong>, el <strong>peso argentino</strong>, el <strong>peso mexicano</strong>,
+        la <strong>libra esterlina</strong>, el <strong>yen japonés</strong> y muchas más.
+        Las tasas se actualizan automáticamente en cada conversión.
+      </p>
+    </footer>
+
+  </div><!-- /app -->
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

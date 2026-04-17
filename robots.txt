@@ -1,0 +1,8 @@
+# robots.txt — Precision Ledger
+# Conversor de Monedas
+
+User-agent: *
+Allow: /
+
+# Referencia al sitemap
+Sitemap: https://turuclassic.github.io/conversor-de-monedas/sitemap.xml
